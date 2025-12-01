@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.env
+data/
+sessions.db
+npm-debug.log
+.DS_Store

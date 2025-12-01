@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>
+    <%= product ? 'Edit' : 'New' %> Asset - CARSU Inventory
+  </title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.7.2/font/bootstrap-icons.css">
+  <style>
+    :root {
+      --primary: #2c5aa0;
+      --secondary: #34495e;
+      --accent: #1e88e5;
+      --light-bg: #f8f9fa;
+      --card-bg: #ffffff;
+    }
+
+    body {
+      background-color: var(--light-bg);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .navbar {
+      background: linear-gradient(135deg, var(--primary) 0%, #1e3d72 100%);
+    }
+
+    .form-container {
+      background: var(--card-bg);
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 0.2rem rgba(30, 136, 229, 0.25);
+    }
+  </style>
+</head>
+
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand" href="/dashboard">
+        <i class="bi bi-pc-display-horizontal"></i> CARSU Asset Inventory
+      </a>
+      <div class="navbar-nav ms-auto">
+        <span class="navbar-text me-3">
+          <i class="bi bi-person-circle"></i> Welcome, <%= user.name %>!
+        </span>
+        <a class="nav-link" href="/dashboard">
+          <i class="bi bi-speedometer2"></i> Dashboard
+        </a>
+        <a class="nav-link" href="/auth/logout">
+          <i class="bi bi-box-arrow-right"></i> Logout
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container mt-4">
+    <div class="row justify-content-center">
+      <div class="col-md-8">
+        <div class="form-container p-4">
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <h3 class="mb-0">
+              <i class="bi bi-<%= product ? 'pencil' : 'plus' %>-circle"></i>
+              <%= product ? 'Edit Asset' : 'Add New Asset' %>
+            </h3>
+            <a href="/dashboard" class="btn btn-outline-secondary">
+              <i class="bi bi-arrow-left"></i> Back to Dashboard
+            </a>
+          </div>
+
+          <form action="<%= action %>" method="POST">
+            <div class="mb-3">
+              <label for="name" class="form-label">Asset Name <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" id="name" name="name" value="<%= product ? product.name : '' %>"
+                placeholder="Enter asset name" required>
+            </div>
+
+            <div class="mb-3">
+              <label for="category" class="form-label">Category <span class="text-danger">*</span></label>
+              <select class="form-control" id="category" name="category" required>
+                <option value="">Select Category</option>
+                <option value="computers" <%=product && product.category==='computers' ? 'selected' : '' %>>Computers &
+                  Laptops</option>
+                <option value="projectors" <%=product && product.category==='projectors' ? 'selected' : '' %>>Projectors
+                </option>
+                <option value="printers" <%=product && product.category==='printers' ? 'selected' : '' %>>Printers
+                </option>
+                <option value="lab-equipment" <%=product && product.category==='lab-equipment' ? 'selected' : '' %>>Lab
+                  Equipment</option>
+                <option value="furniture" <%=product && product.category==='furniture' ? 'selected' : '' %>>Furniture
+                </option>
+                <option value="networking" <%=product && product.category==='networking' ? 'selected' : '' %>>Networking
+                </option>
+                <option value="other" <%=product && product.category==='other' ? 'selected' : '' %>>Other</option>
+              </select>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6">
+                <div class="mb-3">
+                  <label for="department" class="form-label">Department</label>
+                  <select class="form-control" id="department" name="department">
+                    <option value="">Select Department</option>
+                    <option value="Main Campus" <%=product && product.department==='Main Campus' ? 'selected' : '' %>
+                      >Main Campus</option>
+                    <option value="Engineering" <%=product && product.department==='Engineering' ? 'selected' : '' %>
+                      >Engineering</option>
+                    <option value="IT Department" <%=product && product.department==='IT Department' ? 'selected' : ''
+                      %>>IT Department</option>
+                    <option value="Registrar" <%=product && product.department==='Registrar' ? 'selected' : '' %>
+                      >Registrar</option>
+                    <option value="Library" <%=product && product.department==='Library' ? 'selected' : '' %>>Library
+                    </option>
+                    <option value="NSTP" <%=product && product.department==='NSTP' ? 'selected' : '' %>>NSTP</option>
+                    <option value="Admin Office" <%=product && product.department==='Admin Office' ? 'selected' : '' %>
+                      >Admin Office</option>
+                  </select>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="mb-3">
+                  <label for="location" class="form-label">Location</label>
+                  <input type="text" class="form-control" id="location" name="location"
+                    value="<%= product ? product.location : '' %>" placeholder="e.g., Room 101, Lab 3">
+                </div>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="description" class="form-label">Description</label>
+              <textarea class="form-control" id="description" name="description" rows="3"
+                placeholder="Enter asset description"><%= product ? product.description : '' %></textarea>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6">
+                <div class="mb-3">
+                  <label for="quantity" class="form-label">Quantity <span class="text-danger">*</span></label>
+                  <input type="number" class="form-control" id="quantity" name="quantity"
+                    value="<%= product ? product.quantity : '1' %>" min="1" step="1" required>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="mb-3">
+                  <label for="price" class="form-label">Price (₱) <span class="text-danger">*</span></label>
+                  <input type="number" step="0.01" class="form-control" id="price" name="price"
+                    value="<%= product ? parseFloat(product.price).toFixed(2) : '0.00' %>" min="0" placeholder="0.00"
+                    required>
+                </div>
+              </div>
+            </div>
+
+            <div class="d-flex gap-2 mt-4">
+              <button type="submit" class="btn btn-primary flex-fill">
+                <i class="bi bi-<%= product ? 'check' : 'plus' %>-circle"></i>
+                <%= product ? 'Update Asset' : 'Add Asset' %>
+              </button>
+              <a href="/dashboard" class="btn btn-secondary">
+                <i class="bi bi-x-circle"></i> Cancel
+              </a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

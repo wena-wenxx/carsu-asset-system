@@ -1,0 +1,36 @@
+<div class="col-md-8">
+    <div class="row">
+        <div class="col-6 mb-3">
+            <strong>Account Created:</strong><br>
+            <span class="text-muted">
+                <%= new Date(user.createdAt).toLocaleDateString() %>
+            </span>
+        </div>
+        <div class="col-6 mb-3">
+            <strong>Last Login:</strong><br>
+            <span class="text-muted">
+                <%= user.lastLogin ? new Date(user.lastLogin).toLocaleString() : 'Never' %>
+            </span>
+        </div>
+        <div class="col-6 mb-3">
+            <strong>Total Logins:</strong><br>
+            <span class="text-muted">
+                <%= user.loginCount || 0 %>
+            </span>
+        </div>
+        <div class="col-6 mb-3">
+            <strong>Login Method:</strong><br>
+            <span class="text-muted">
+                <%= user.googleId ? 'Google OAuth' : 'Email/Password' %>
+            </span>
+        </div>
+        <% if (user.googleId) { %>
+            <div class="col-12 mb-3">
+                <strong>Google ID:</strong><br>
+                <span class="text-muted">
+                    <%= user.googleId %>
+                </span>
+            </div>
+            <% } %>
+    </div>
+</div>
